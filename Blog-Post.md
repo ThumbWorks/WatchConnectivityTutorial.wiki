@@ -20,6 +20,8 @@ So let’s start by creating a new project which will be an iOS App with WatchKi
 
 ![](https://raw.githubusercontent.com/ThumbWorks/WatchConnectivityTutorial/june15/WikiImages/1%20Create_New_Project_iOS_App_With_WatchKit_App.jpg)
 
+![](https://raw.githubusercontent.com/ThumbWorks/WatchConnectivityTutorial/june15/WikiImages/2%20Create_Product_Name.jpg)
+
 Notice the 3 different groups that are created when we create this type of app. This helps us draw a clear line between the iOS app, the watch extension where our code lives and the watch views. 
 
 ## Adding UI to the Watch
