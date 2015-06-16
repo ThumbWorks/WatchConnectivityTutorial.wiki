@@ -37,7 +37,7 @@ Now that we’ve got the buttons and our activity label added, we’ll need to m
 
 We’re going to want to kick off our network communications in these IBActions. Since we’ll more or less be doing the same action 4 times, let’s make a nice convenience method that each of these will call. To keep things simple each IBAction sends an `Int` type representing it’s position in the grid. So Top Left is 0, Top Right is 1, Bottom Left is 2, Bottom right is 3. Mine looks something like this:
 
-```
+```swift
     func buttonPressed(offset : Int) {
         print("Button pressed \(offset)")
     }
