@@ -18,6 +18,8 @@ The toy app that we’re going to create is a single view app on both the watch 
 ## Starting the project
 So let’s start by creating a new project which will be an iOS App with WatchKit App. 
 
+![](https://raw.githubusercontent.com/ThumbWorks/WatchConnectivityTutorial/june15/WikiImages/1%20Create_New_Project_iOS_App_With_WatchKit_App.jpg)
+
 Notice the 3 different groups that are created when we create this type of app. This helps us draw a clear line between the iOS app, the watch extension where our code lives and the watch views. 
 
 ## Adding UI to the Watch
@@ -26,6 +28,7 @@ Moving on, let’s start adding some UI. Open the `Interface.Storyboard`. This i
 Our final UI element is a Label which describes which button was last pressed on the iPhone simulator. The API for `WKInterfaceButton` does not support updating the text of the buttons, we're stuck with what we've got at design time. When a message comes from the iPhone, we'll want to update this label to display that latest activity.
 
 - Insert screenshot of the storyboard with the buttons and labels
+
 
 Now that we’ve got the buttons and our activity label added, we’ll need to make IBOutlets so we have a reference to the UI elements, then we’ll need to make IBActions for the buttons so that we can actually do something when we press them. We’re going to want to kick off our network communications in these IBActions. Since we’ll more or less be doing the same action 4 times, let’s make a nice convenience method that each of these will call. To keep things simple each IBAction sends an `Int` type representing it’s position in the grid. So Top Left is 0, Top Right is 1, Bottom Left is 2, Bottom right is 3. Mine looks something like this:
 
