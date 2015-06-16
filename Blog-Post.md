@@ -59,20 +59,6 @@ Now that we’ve got the data we’d like to send over, let’s take a look at t
 
 The `message` is obviously the content we’re going to be sending over. The `replyHandler` closure will get called if you’re counterpart determines that they want to actually reply to what you’re saying. In an app where the watch asks questions of the iPhone, this would be how the i iPhone responds. This is optional. The error handler takes care of scenarios where either device becomes disconnected or possibly other catastrophes. For the sake of brevity, we'll not be doing anything of any significance in the reply or the error closures. We will simply send our message.
 
-So first create a class level `let session : WCSession!`. Then override `init()` like this:
-
-```
-    override init() {
-        if(WCSession.isSupported()) {
-            session =  WCSession.defaultSession()
-        } else {
-            session = nil
-        }
-    }
-```
-
-Now update our buttonPressed method as follows: 
-
 ```
     func buttonPressed(offset : Int) {
         
@@ -91,7 +77,7 @@ Now update our buttonPressed method as follows:
     }
 ```
 
-So far this should be pretty straight forward. Assuming our `WCSession` is activated and a companion device is paired, we should be able to send messages as easy as this. Again, we're not really doing much with the `replyHandler`, other than printing out that we got a reply.
+So far this should be pretty straight forward. Assuming our `WCSession` is activated (it isn't yet) and a companion device is paired (none is), we should be able to send messages as easy as this. Again, we're not really doing much with the `replyHandler`, other than printing out that we got a reply.
 
 ## Setting up the session
 
@@ -101,7 +87,33 @@ I'd mentioned a second ago that we need to do some `WCSession` boilerplate. This
 2. Set the delegate for our session and activate it. This starts us up and listens for requests from the other side through the `WCSessionDelegate` protocol. We'll need to declare that both the iPhone and the watch view controllers conform to the `WCSessionDelegate` protocol. We'll actually implement the protocol in a later section.
 3. Check our paired and connected state before we send our messages.
 
-- Show the code changes to add the WCSession things
+So first create a class level `let session : WCSession!`. Then override `init()` like this:
+
+```
+    override init() {
+        if(WCSession.isSupported()) {
+            session =  WCSession.defaultSession()
+        } else {
+            session = nil
+        }
+    }
+```
+
+Then override `willActivate`:
+
+```
+    override func willActivate() {
+        // This method is called when watch view controller is about to be visible to user
+        super.willActivate()
+
+        if(WCSession.isSupported()) {
+            session.delegate = self
+            session.activateSession()
+        }
+        self.tappedLabel.setText("")
+
+    }
+```
 
 ## Implementing the iPhone side
 
