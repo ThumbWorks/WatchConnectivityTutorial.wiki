@@ -21,7 +21,7 @@ So let’s start by creating a new project which will be an iOS App with WatchKi
 Notice the 3 different groups that are created when we create this type of app. This helps us draw a clear line between the iOS app, the watch extension where our code lives and the watch views. 
 
 ## Adding UI to the Watch
-Moving on, let’s start adding some UI. Open the Interface.Storyboard. This is the storyboard that describes all of our watch UI. We’re going to be focusing on the main part of the interface, not the glances or notifications. So let’s add 2 groups that each take up the full width of the screen and half of the height of the screen. We’ll then place 2 buttons into each of these groups. This should give us a quadrant looking main watch view in our storyboard. 
+Moving on, let’s start adding some UI. Open the `Interface.Storyboard`. This is the storyboard that describes all of our watch UI. We’re going to be focusing on the main part of the interface, not the glances or notifications. So let’s add 2 groups that each take up the full width of the screen and half of the height of the screen. We’ll then place 2 buttons into each of these groups. This should give us a quadrant looking main watch view in our storyboard. 
 
 Our final UI element is a Label which describes which button was last pressed on the iPhone simulator. The API for `WKInterfaceButton` does not support updating the text of the buttons, we're stuck with what we've got at design time. When a message comes from the iPhone, we'll want to update this label to display that latest activity.
 
