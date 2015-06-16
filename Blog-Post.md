@@ -121,7 +121,11 @@ So far our code should look something like this: https://github.com/ThumbWorks/W
 
 So let's take a look at the iPhone here. Like last time we'll set up our UI first. Let's open up Main.storyboard and add some more buttons that we can interact with. Since you're using size classes (you ARE using size classes correct?), we'll need to set some constraints on the buttons since we always want them to be visible. Let's set up 4 buttons that are constrained to the outer edges of the view.  There are probably several ways of adding constraints in Interface Builder, but I like to use the ole' Ctrl+drag from the button to the edge. The details of how you constrain these are not important but it is likely safe to have the buttons 10 pixels from their closest edges.
 
+----- Insert the #4 image of the buttons on the phone storyboard
+
 Next we'll add the `IBOutlet` to the `UIViewController`. We should be able to Ctrl+drag from the "New Referencing Outlet Collection" in the connections inspector on the right side to the code in the `ViewController.swift` just below the start of the `@class InterfaceController`. Be sure to do this 1 at a time starting at the top left button and moving clockwise. We'll do this so we can determine the offset in the collection of each button. For clarification sake, we'll be adding each button to the SAME referencing outlet collections. So you should see something like this `@IBOutlet var buttons: [UIButton]!` where mousing over the little connection button next to it highlights all 4 of the buttons.
+
+---- Insert he #5 image of buttons that are highlighted from the collection
 
 Next we can add our `IBAction`. In this case, each of the buttons can be connected to the same `IBAction` since we've got that collection of outlets as defined above, we can easily query that to determine the data we need to send over when these things are tapped. In this case, it is the `indexOf` method on that collection. We'll build our dictionary just like we did on the watch side, and send our data in a very similar fashion. So we end up with a method like this:
 
