@@ -239,7 +239,7 @@ At this point we can do the same on the iPhone that we just did on the watch. We
             
             // Change the title on the main thread
             dispatch_async(dispatch_get_main_queue(), { () -> Void in
-                tappedButton.setTitle("tapped", forState:UIControlState.Normal)
+                tappedButton.setTitle("😍", forState:UIControlState.Normal)
             })
             
             // Delay a little bit then set it back
