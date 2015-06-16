@@ -119,7 +119,6 @@ Then override `willActivate`:
             session.activateSession()
         }
         self.tappedLabel.setText("")
-
     }
 ```
 
@@ -148,7 +147,6 @@ Next we can add our `IBAction`. In this case, each of the buttons can be connect
                 }, errorHandler: {  (error ) -> Void in
                     print("We got an error from our watch device : " + error.domain)
             })
-
         }
     }
 ```
@@ -259,7 +257,6 @@ At this point we can do the same on the iPhone that we just did on the watch. We
           // again, we can optionally call replyHandler(<some response dictionary>)
         }
     }
-
 ```
 
 Build and run and you'll now be able to tap on any of the 4 buttons on the watch or any of the 4 buttons on the iPhone. The UI on the companion is updated so we're sure that the messages are getting over.
