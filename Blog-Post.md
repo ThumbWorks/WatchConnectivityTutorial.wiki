@@ -54,8 +54,8 @@ Now that we’ve got the buttons and our activity label added, we’ll need to m
 Now that we’ve got the shell of this all figured out and we’re passing an appropriate simple identifier to our convenience method, we can generate the dictionary that we’d like to send over. Again for simplicity sake, we’re going to send over a dictionary in the form `{“buttonTapped” : <offset of button pressed>}`. Very simple code, we’re creating a dictionary.
 
 ## The Send API
-
-Now that we’ve got the data we’d like to send over, let’s take a look at the `- sendMessage:replyHandler:errorHandler:`. https://developer.apple.com/library/prerelease/watchos/documentation/WatchConnectivity/Reference/WCSession_class/index.html#//apple_ref/occ/instm/WCSession/sendMessage:replyHandler:errorHandler:
+[an example](http://example.com/ "Title")
+Now that we’ve got the data we’d like to send over, let’s take a look at the [docs](https://developer.apple.com/library/prerelease/watchos/documentation/WatchConnectivity/Reference/WCSession_class/index.html#//apple_ref/occ/instm/WCSession/sendMessage:replyHandler:errorHandler:) for `- sendMessage:replyHandler:errorHandler:`. 
 
 The `message` is obviously the content we’re going to be sending over. The `replyHandler` closure will get called if you’re counterpart determines that they want to actually reply to what you’re saying. In an app where the watch asks questions of the iPhone, this would be how the i iPhone responds. This is optional. The error handler takes care of scenarios where either device becomes disconnected or possibly other catastrophes. For the sake of brevity, we'll not be doing anything of any significance in the reply or the error closures. We will simply send our message.
 
