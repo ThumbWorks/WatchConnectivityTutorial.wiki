@@ -67,7 +67,7 @@ Now that we’ve got the data we’d like to send over, let’s take a look at [
 
 The `message` is obviously the content we’re going to be sending over. The `replyHandler` closure will get called if you’re counterpart determines that they want to actually reply to what you’re saying. In an app where the watch asks questions of the iPhone, this would be how the i iPhone responds. This is optional. The error handler takes care of scenarios where either device becomes disconnected or possibly other catastrophes. For the sake of brevity, we'll not be doing anything of any significance in the reply or the error closures. We will simply send our message.
 
-```
+```swift
     func buttonPressed(offset : Int) {
         
         // verify that this device supports WCSession (iPod and iPad do not as of β1
@@ -97,7 +97,7 @@ I'd mentioned a second ago that we need to do some `WCSession` boilerplate. This
 
 So first create a class level `let session : WCSession!`. Then override `init()` like this:
 
-```
+```swift
     override init() {
         if(WCSession.isSupported()) {
             session =  WCSession.defaultSession()
@@ -109,7 +109,7 @@ So first create a class level `let session : WCSession!`. Then override `init()`
 
 Then override `willActivate`:
 
-```
+```swift
     override func willActivate() {
         // This method is called when watch view controller is about to be visible to user
         super.willActivate()
@@ -137,7 +137,7 @@ Next we'll add the `IBOutlet` to the `UIViewController`. We should be able to Ct
 
 Next we can add our `IBAction`. In this case, each of the buttons can be connected to the same `IBAction` since we've got that collection of outlets as defined above, we can easily query that to determine the data we need to send over when these things are tapped. In this case, it is the `indexOf` method on that collection. We'll build our dictionary just like we did on the watch side, and send our data in a very similar fashion. So we end up with a method like this:
 
-```
+```swift
     @IBAction func tappedButton(sender: UIButton) {
         
         if let i = buttons.indexOf(sender) {
@@ -155,7 +155,7 @@ Next we can add our `IBAction`. In this case, each of the buttons can be connect
 
 To finish out the networking portion of this code, we need to set up our `WCSession` object similar to how we did it on the watch. So we'll create a `WCSession` reference in this view controller like so: `let session : WCSession!`. This should feel familiar. And in our `viewDidLoad` we'll do something like this to activate it:
 
-```
+```swift
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -168,7 +168,7 @@ To finish out the networking portion of this code, we need to set up our `WCSess
 
 Finally, since our session is a `let` we've got to set that when we init:
 
-```
+```swift
     required init(coder aDecoder: NSCoder) {
         self.session = WCSession.defaultSession()
         super.init(coder: aDecoder)
@@ -182,7 +182,7 @@ Alright, so to recap what we've done so far. We've set up our UI for the watch w
 
 So now that we've got some data being sent over, let's be sure to handle the data when we get it. You'll remember that we declared `self` as the `delegate` to the `WCSession` on both ends. This just means that we'll be the object that handles the incoming messages. So the very basic implementation is something like this:
 
-```
+```swift
 func session(session: WCSession, didReceiveMessage message: [String : AnyObject], replyHandler: ([String : AnyObject]) -> Void) {
    print("we just got a message: " + message.description)
 }
@@ -202,7 +202,7 @@ A quick note here on the state of the tools we've got for debugging. This is the
 
 So hopefully you're running and seeing some debug statements on at least one of your devices. As a nice finishing touch, we'll go ahead and add some text changes so we can get some better visual cues that things are happening. For the watch, we'll need to extract the appropriate mapping, which is just an integer, from the dictionary that was sent over and we'll display some text in that status label we added form earlier. Then, on the main queue, we'll change the text for the label, and after some delay, we'll set the text back to an empty string.
 
-```
+```swift
     func session(session: WCSession, didReceiveMessage message: [String : AnyObject], replyHandler: ([String : AnyObject]) -> Void) {
         print("we got something from the iPhone" + message.description)
         
@@ -233,7 +233,7 @@ Feel free to build and run to try it out. Make sure you're building for the watc
 
 At this point we can do the same on the iPhone that we just did on the watch. We'll receive the message in the same `- session:didReceiveMessage:replyHandler:` method and update the UI appropriately. This time we can do a nice thing and change the button text. This is something we couldn't do on the watch because changing the text isn't supported as of β1.
 
-```
+```swift
     func session(session: WCSession, didReceiveMessage message: [String : AnyObject], replyHandler: ([String : AnyObject]) -> Void) {
 
         // verify that we've gotten a number at the "buttonOffset" key
