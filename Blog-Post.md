@@ -272,6 +272,6 @@ So we've covered the basics of sending a message using `WCSession` from a Watch 
 
 This is some really great stuff which opens up tons of opportunities for a more interesting experience on or through the Watch. I'm curious to see what some folks end up doing with this information.
 
-If you've got any questions about the code, or see issues, or just want to discuss Watch stuff, feel free to reach out to me on twitter [@roderic](http://twitter.com/roderic).
+If you've got any questions about the code which is posted [here](https://github.com/ThumbWorks/WatchConnectivityTutorial), or see issues, or just want to discuss Watch stuff, feel free to reach out to me on twitter [@roderic](http://twitter.com/roderic).
 
 Happy Coding!
