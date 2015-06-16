@@ -227,7 +227,7 @@ So hopefully you're running and seeing some debug statements on at least one of 
 
 Feel free to build and run to try it out. Make sure you're building for the watch so the changes take. Tap on the buttons on the iPhone simulator and watch the label magically update. 
 
---- add the gif of the sims talking #6
+![](https://raw.githubusercontent.com/ThumbWorks/WatchConnectivityTutorial/june15/WikiImages/6%20BasicTalkingDevices.gif)
 
 ## Update the iPhone UI 
 
@@ -263,6 +263,8 @@ At this point we can do the same on the iPhone that we just did on the watch. We
 ```
 
 Build and run and you'll now be able to tap on any of the 4 buttons on the watch or any of the 4 buttons on the iPhone. The UI on the companion is updated so we're sure that the messages are getting over.
+
+![](https://raw.githubusercontent.com/ThumbWorks/WatchConnectivityTutorial/2871265f3e78492497d831cf11189051e43e155b/FinishedTalkingDevices.gif)
 
 ## Closing remarks
 
