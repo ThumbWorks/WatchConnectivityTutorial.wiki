@@ -27,9 +27,29 @@ Our final UI element is a Label which describes which button was last pressed on
 
 - Insert screenshot of the storyboard with the buttons and labels
 
-Now that we’ve got the buttons and our activity label added, we’ll need to make IBOutlets so we have a reference to the UI elements, then we’ll need to make IBActions for the buttons so that we can actually do something when we press them. We’re going to want to kick off our network communications in these IBActions. Since we’ll more or less be doing the same action 4 times, let’s make a nice convenience method that each of these will call. To keep things simple each IBAction sends an `Int` type representing it’s position in the grid. So Top Left is 0, Top Right is 1, Bottom Left is 2, Bottom right is 3. 
+Now that we’ve got the buttons and our activity label added, we’ll need to make IBOutlets so we have a reference to the UI elements, then we’ll need to make IBActions for the buttons so that we can actually do something when we press them. We’re going to want to kick off our network communications in these IBActions. Since we’ll more or less be doing the same action 4 times, let’s make a nice convenience method that each of these will call. To keep things simple each IBAction sends an `Int` type representing it’s position in the grid. So Top Left is 0, Top Right is 1, Bottom Left is 2, Bottom right is 3. Mine looks something like this:
 
-- INSERT CODE Snippet showing the skeleton of the IBActions
+```
+    func buttonPressed(offset : Int) {
+        print("Button pressed \(offset)")
+    }
+    
+    @IBAction func topLeftButtonTapped() {
+        buttonPressed(0)
+    }
+    
+    @IBAction func topRightButtonTapped() {
+        buttonPressed(1)
+    }
+    
+    @IBAction func bottomLeftButtonTapped() {
+        buttonPressed(2)
+    }
+    
+    @IBAction func bottomRightButtonTapped() {
+        buttonPressed(3)
+    }
+```
 
 Now that we’ve got the shell of this all figured out and we’re passing an appropriate simple identifier to our convenience method, we can generate the dictionary that we’d like to send over. Again for simplicity sake, we’re going to send over a dictionary in the form `{“buttonTapped” : <offset of button pressed>}`. Very simple code, we’re creating a dictionary.
 
