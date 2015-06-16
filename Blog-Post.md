@@ -175,7 +175,7 @@ Alright, so to recap what we've done so far. We've set up our UI for the watch w
 So now that we've got some data being sent over, let's be sure to handle the data when we get it. You'll remember that we declared `self` as the `delegate` to the `WCSession` on both ends. This just means that we'll be the object that handles the incoming messages. So the very basic implementation is something like this:
 
 ```
-    func session(session: WCSession, didReceiveMessage message: [String : AnyObject], replyHandler: ([String : AnyObject]) -> Void) {
+func session(session: WCSession, didReceiveMessage message: [String : AnyObject], replyHandler: ([String : AnyObject]) -> Void) {
    print("we just got a message: " + message.description)
 }
 
