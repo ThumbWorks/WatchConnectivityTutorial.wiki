@@ -59,7 +59,39 @@ Now that we’ve got the data we’d like to send over, let’s take a look at t
 
 The `message` is obviously the content we’re going to be sending over. The `replyHandler` closure will get called if you’re counterpart determines that they want to actually reply to what you’re saying. In an app where the watch asks questions of the iPhone, this would be how the i iPhone responds. This is optional. The error handler takes care of scenarios where either device becomes disconnected or possibly other catastrophes. For the sake of brevity, we'll not be doing anything of any significance in the reply or the error closures. We will simply send our message.
 
-So far this should be pretty straight forward. Assuming our `WCSession` is activated and a companion device is paired, we should be able to send messages as easy as this. 
+So first create a class level `let session : WCSession!`. Then override `init()` like this:
+
+```
+    override init() {
+        if(WCSession.isSupported()) {
+            session =  WCSession.defaultSession()
+        } else {
+            session = nil
+        }
+    }
+```
+
+Now update our buttonPressed method as follows: 
+
+```
+    func buttonPressed(offset : Int) {
+        
+        // verify that this device supports WCSession (iPod and iPad do not as of β1
+        if(WCSession.isSupported()) {
+            
+            // create a message dictionary to send
+            let message = ["buttonOffset" : offset]
+            
+            session.sendMessage(message, replyHandler: { (content:[String : AnyObject]) -> Void in
+                print("Our counterpart sent something back. This is optional")
+                }, errorHandler: {  (error ) -> Void in
+                    print("We got an error from our paired device : " + error.domain)
+            })
+        }
+    }
+```
+
+So far this should be pretty straight forward. Assuming our `WCSession` is activated and a companion device is paired, we should be able to send messages as easy as this. Again, we're not really doing much with the `replyHandler`, other than printing out that we got a reply.
 
 ## Setting up the session
 
