@@ -219,6 +219,8 @@ So hopefully you're running and seeing some debug statements on at least one of 
 
 Feel free to build and run to try it out. Make sure you're building for the watch so the changes take. Tap on the buttons on the iPhone simulator and watch the label magically update. 
 
+--- add the gif of the sims talking #6
+
 ## Update the iPhone UI 
 
 At this point we can do the same on the iPhone that we just did on the watch. We'll receive the message in the same `- session:didReceiveMessage:replyHandler:` method and update the UI appropriately. This time we can do a nice thing and change the button text. This is something we couldn't do on the watch because changing the text isn't supported as of β1.
